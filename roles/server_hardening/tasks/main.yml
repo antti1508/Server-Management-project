@@ -1,2 +1,5 @@
 - ansible.builtin.include_tasks:
     file: packages.yml
+
+- ansible.builtin.include_tasks:
+    file: ufw.yml
