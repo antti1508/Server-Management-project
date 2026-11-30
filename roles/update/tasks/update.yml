@@ -1,8 +1,6 @@
 - ansible.builtin.apt:
     update_cache: true
     upgrade: full
-    autoremove: true
-    autoclean: true
 
 - name: Check if reboot is required
   ansible.builtin.stat:
