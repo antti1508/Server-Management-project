@@ -1,5 +1,5 @@
 - ansible.builtin.apt:
     name:
       - ufw
-    update_cache: True
+    update_cache: False
     state: latest
