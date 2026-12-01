@@ -3,3 +3,6 @@
 
 - ansible.builtin.include_tasks:
     file: ufw.yml
+
+- ansible.builtin.include_tasks:
+    file: fail2ban.yml
