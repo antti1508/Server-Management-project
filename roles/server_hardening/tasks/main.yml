@@ -9,3 +9,6 @@
 
 - ansible.builtin.include_tasks:
     file: 20auto-upgrades.yml
+
+- ansible.builtin.include_tasks:
+    file: ssh.yml
