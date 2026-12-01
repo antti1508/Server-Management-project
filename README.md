@@ -15,7 +15,7 @@ sudo apt update && sudo apt install -y ansible git
 ### 2. Installation
 Use commands below to clone and access the repository:
 ```bash
-git clone [https://github.com/antti1508/Server-Management-project.git](https://github.com/antti1508/Server-Management-project.git)
+git clone https://github.com/antti1508/Server-Management-project.git
 cd Server-Management-project
 ```
 
