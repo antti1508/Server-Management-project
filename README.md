@@ -32,7 +32,7 @@ Deploy the configuration to your server:
 ansible-playbook site.yml
 ```
 
-**(Note: If this is the initial run before SSH keys are configured on the server, append `--ask-pass --ask-become-pass` to the command).**
+**(Note: If this is the initial run before SSH keys are configured on the server, append `-K` to the command).**
 
 **Authors:** Elmo Siimes & Antti Jokinen  
 **License:** [GNU General Public License v3.0](LICENSE)
