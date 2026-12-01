@@ -2,6 +2,9 @@
     file: packages.yml
 
 - ansible.builtin.include_tasks:
+    file: unattended-upgrades.yml
+    
+- ansible.builtin.include_tasks:
     file: ufw.yml
 
 - ansible.builtin.include_tasks:
