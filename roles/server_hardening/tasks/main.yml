@@ -6,3 +6,6 @@
 
 - ansible.builtin.include_tasks:
     file: fail2ban.yml
+
+- ansible.builtin.include_tasks:
+    file: 20auto-upgrades.yml

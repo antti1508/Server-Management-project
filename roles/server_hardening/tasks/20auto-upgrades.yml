@@ -1,0 +1,7 @@
+- name: Enable periodic apt list updates and unattended upgrades
+  ansible.builtin.copy: 
+    dest: /etc/apt/apt.conf.d/20auto-upgrades
+    mode: 0644
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
