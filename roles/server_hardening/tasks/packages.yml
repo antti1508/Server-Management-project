@@ -1,5 +1,6 @@
 - ansible.builtin.apt:
     name:
       - ufw
+      - fail2ban
     update_cache: False
     state: latest

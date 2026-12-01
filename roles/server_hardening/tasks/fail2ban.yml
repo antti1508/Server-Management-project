@@ -1,0 +1,21 @@
+- ansible.builtin.copy:
+    dest: /etc/fail2ban/jail.local
+    owner: root
+    group: root
+    mode: '0644'
+    content: |
+      [DEFAULT]
+      banaction = ufw
+      bantime = 1h
+      findtime = 10m
+      maxretry = 3
+
+      [sshd]
+      enabled = true
+      port = {{ ssh_port | default(22) }}
+  notify: Restart fail2ban
+
+- ansible.builtin.service:
+    name: fail2ban
+    state: started
+    enabled: true
