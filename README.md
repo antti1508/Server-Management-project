@@ -22,7 +22,7 @@ cd Server-Management-project
 ### 3. Configuration
 Before running the playbook, update the following settings to match your environment:
 
-- **SSH Public Key & User:** Replace the placeholder SSH public key with your own key (`~/.ssh/id_ed25519.pub`) in the user task file.
+- **SSH Public Key & User:** Replace the placeholder SSH public key with your own key (`~/.ssh/id_ed25519.pub`) in the user task file. Ensure login can be done with publickey, since ```ssh.yml``` file disables login with password.
 - **Sudoers File:** Update the sudoers filename in `/etc/sudoers.d/` and verify its permissions are set to `0440`.
 - **Inventory:** Add your target Debian 13 server's IP address or hostname to your inventory file.
 
