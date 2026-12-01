@@ -1,4 +1,7 @@
 - ansible.builtin.include_tasks:
+    file: ansible.yml
+
+- ansible.builtin.include_tasks:
     file: packages.yml
     
 - ansible.builtin.include_tasks:
