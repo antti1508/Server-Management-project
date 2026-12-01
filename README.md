@@ -29,7 +29,7 @@ Before running the playbook, update the following settings to match your environ
 ### 4. Run the playbook
 Deploy the configuration to your server:
 ```bash
-ansible-playbook -i inventory site.yml
+ansible-playbook site.yml
 ```
 
 **(Note: If this is the initial run before SSH keys are configured on the server, append `--ask-pass --ask-become-pass` to the command).**
