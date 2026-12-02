@@ -6,33 +6,82 @@ This project is about basic hardening and updating of Debian 13 "trixie" Linux s
 
 ## Installation
 
-### 1. Prerequisites
-Ensure you have **Ansible** and **Git** installed on your control machine:
+### Requirements
+
+- Git and Ansible on the control machine
+- A Debian 13 target server that the control machine can reach over SSH
+- Python 3 on the target server at `/usr/bin/python3`
+
+Install the required tools and Ansible collection:
+
 ```bash
-sudo apt update && sudo apt install -y ansible git
+sudo apt update
+sudo apt install -y ansible git
 ```
 
-### 2. Installation
-Use commands below to clone and access the repository:
+### 1. Download the project
+
 ```bash
 git clone https://github.com/antti1508/Server-Management-project.git
 cd Server-Management-project
 ```
 
-### 3. Configuration
-Before running the playbook, update the following settings to match your environment:
+### 2. Configure the target server and SSH key
 
-- **SSH Public Key & User:** Replace the placeholder SSH public key with your own key (`~/.ssh/id_ed25519.pub`) in the user task file. Ensure login can be done with publickey, since ```ssh.yml``` file disables login with password.
-- **Sudoers File:** Update the sudoers filename in `/etc/sudoers.d/` and verify its permissions are set to `0440`.
-- **Inventory:** Add your target Debian 13 server's IP address or hostname to your inventory file.
+Edit `hosts.ini` and set the target server’s address and the user used for the initial SSH connection:
 
-### 4. Run the playbook
-Deploy the configuration to your server:
+```ini
+user@destination
+
+[all:vars]
+ansible_python_interpreter=/usr/bin/python3
+```
+
+Replace the example address and username with your own values.
+
+Open `roles/server_hardening/tasks/ansible.yml` and replace the placeholder value for `key` with your SSH public key. You can display your public key with:
+
+```bash
+cat ~/.ssh/id_ed25519.pub
+```
+
+**Do not add your private SSH key to the project.**
+
+### 3. Check the settings and run the playbook
+
+Check the playbook syntax:
+
+```bash
+ansible-playbook --syntax-check site.yml
+```
+
+On the first run, provide the sudo password for the account used to connect to the server, if it requires one:
+
+```bash
+ansible-playbook site.yml -K
+```
+
+The playbook creates the `ansible` account and configures passwordless sudo for it. After the first successful run, connect as `ansible` and run the playbook without `--ask-become-pass`:
+
 ```bash
 ansible-playbook site.yml
 ```
 
-**(Note: If this is the initial run before SSH keys are configured on the server, append `-K` to the command).**
+> **Note:** The playbook enables UFW and allows SSH connections on port 22. It also disables SSH password authentication and direct root login. Before running it, make sure key-based login works and that the firewall allows all ports your server needs. Test a new SSH connection before closing your current session.
 
-**Authors:** Elmo Siimes & Antti Jokinen  
-**License:** [GNU General Public License v3.0](LICENSE)
+## What does this project do?
+
+The playbook uses the `server_hardening` role to:
+
+- Create an `ansible` user and add your SSH public key to the account
+- Install or update the `unattended-upgrades`, `ufw`, and `fail2ban` packages
+- Enable the UFW firewall and allow SSH connections
+- Configure Fail2ban to protect the SSH service
+- Enable automatic APT package updates
+- Harden SSH settings by disabling password and root login
+
+## License and authors
+
+This project is distributed under the [GNU General Public License v3.0](LICENSE).
+
+**Authors:** Elmo Siimes and Antti Jokinen
