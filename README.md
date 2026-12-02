@@ -77,7 +77,7 @@ The playbook uses the `server_hardening` role to:
 - Install or update the `unattended-upgrades`, `ufw`, and `fail2ban` packages
 - Enable the UFW firewall and allow SSH connections
 - Configure Fail2ban to protect the SSH service
-- Enable automatic APT package updates
+- Enable automatic APT package security updates
 - Harden SSH settings by disabling password and root login
 
 ## License and authors
